@@ -1,0 +1,18 @@
+"""Build the self-contained web demo from the template and sample data."""
+
+import base64
+import json
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+template = (root / "index.template.html").read_text(encoding="utf-8")
+records = json.loads((root / "data/candidates.json").read_text(encoding="utf-8"))
+dataset = json.dumps(records, separators=(",", ":")).replace("<", "\\u003c")
+workbook = base64.b64encode(
+    (root / "data/recruitment-pipeline-tracker.xlsx").read_bytes()
+).decode("ascii")
+html = template.replace("%%APPLICANTS%%", dataset).replace("%%WORKBOOK%%", workbook)
+
+output = root / "dist/index.html"
+output.parent.mkdir(exist_ok=True)
+output.write_text(html, encoding="utf-8")
