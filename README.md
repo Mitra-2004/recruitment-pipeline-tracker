@@ -18,3 +18,10 @@ Open `dist/index.html` in your browser. It includes the sample data and workbook
 ## Example
 
 On the default review date, the dashboard shows 48 applications, 37 active applicants, and 16 overdue follow-ups. Twenty-three of 28 screened candidates entered an interview (82.1%). Search for `C-010` to see one of the oldest follow-up actions.
+
+## Maintenance checks
+
+- [Filtered CSV export review](docs/export-review.md)
+- [Offline rebuild verification](docs/rebuild-verification.md)
+
+These are manual review procedures, not completed test results.
