@@ -11,6 +11,9 @@ dataset = json.dumps(records, separators=(",", ":")).replace("<", "\\u003c")
 workbook = base64.b64encode(
     (root / "data/recruitment-pipeline-tracker.xlsx").read_bytes()
 ).decode("ascii")
+for marker in ("%%APPLICANTS%%", "%%WORKBOOK%%"):
+    if template.count(marker) != 1:
+        raise ValueError(f"Expected exactly one {marker} placeholder in template")
 html = template.replace("%%APPLICANTS%%", dataset).replace("%%WORKBOOK%%", workbook)
 
 output = root / "dist/index.html"
