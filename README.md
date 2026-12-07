@@ -25,3 +25,5 @@ On the default review date, the dashboard shows 48 applications, 37 active appli
 - [Offline rebuild verification](docs/rebuild-verification.md)
 
 These are manual review procedures, not completed test results.
+
+Additional manual scenarios: [date boundaries](docs/date-boundary-review.md) and [combined filters](docs/filter-combination-review.md).
