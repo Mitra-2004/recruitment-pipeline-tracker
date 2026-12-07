@@ -2,6 +2,7 @@
 
 import base64
 import json
+import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
@@ -14,7 +15,8 @@ workbook = base64.b64encode(
 for marker in ("%%APPLICANTS%%", "%%WORKBOOK%%"):
     if template.count(marker) != 1:
         raise ValueError(f"Expected exactly one {marker} placeholder in template")
-html = template.replace("%%APPLICANTS%%", dataset).replace("%%WORKBOOK%%", workbook)
+replacements = {"%%APPLICANTS%%": dataset, "%%WORKBOOK%%": workbook}
+html = re.sub(r"%%(?:APPLICANTS|WORKBOOK)%%", lambda match: replacements[match.group()], template)
 
 output = root / "dist/index.html"
 output.parent.mkdir(exist_ok=True)
