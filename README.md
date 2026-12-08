@@ -27,3 +27,7 @@ On the default review date, the dashboard shows 48 applications, 37 active appli
 These are manual review procedures, not completed test results.
 
 Additional manual scenarios: [date boundaries](docs/date-boundary-review.md) and [combined filters](docs/filter-combination-review.md).
+
+## Conversion-rate interpretation
+
+Treat a stage conversion as the number entering the next stage divided by the number eligible at the preceding stage, using the same cohort and review date. A zero eligible count yields an undefined rate, not zero percent. Do not compare rates from different cohort definitions without labeling the difference.
