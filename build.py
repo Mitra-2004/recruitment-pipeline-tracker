@@ -10,6 +10,16 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 template = (root / "index.template.html").read_text(encoding="utf-8")
 records = json.loads((root / "data/candidates.json").read_text(encoding="utf-8"))
+if not isinstance(records, list) or any(not isinstance(row, dict) for row in records):
+    raise ValueError("Candidates must be a list of objects")
+ids = [row.get("id") for row in records]
+if any(not isinstance(value, str) or not value.strip() for value in ids) or len(set(ids)) != len(ids):
+    raise ValueError("Candidate identifiers must be nonempty and unique")
+for row in records:
+    if not isinstance(row.get("screened"), bool) or not isinstance(row.get("interviewed"), bool):
+        raise ValueError(f"Invalid funnel flags for {row['id']}")
+    if row["interviewed"] and not row["screened"]:
+        raise ValueError(f"Interview without screening for {row['id']}")
 dataset = json.dumps(records, separators=(",", ":")).replace("<", "\\u003c")
 workbook = base64.b64encode(
     (root / "data/recruitment-pipeline-tracker.xlsx").read_bytes()
