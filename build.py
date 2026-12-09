@@ -3,6 +3,8 @@
 import base64
 import json
 import re
+import os
+import tempfile
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
@@ -20,4 +22,12 @@ html = re.sub(r"%%(?:APPLICANTS|WORKBOOK)%%", lambda match: replacements[match.g
 
 output = root / "dist/index.html"
 output.parent.mkdir(exist_ok=True)
-output.write_text(html, encoding="utf-8")
+with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=output.parent, delete=False) as temp:
+    temp_path = Path(temp.name)
+    try:
+        temp.write(html)
+        temp.close()
+        os.chmod(temp_path, 0o644)
+        os.replace(temp_path, output)
+    finally:
+        temp_path.unlink(missing_ok=True)
